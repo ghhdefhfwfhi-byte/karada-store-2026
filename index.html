@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karada Store · 2026 in ads</title>
-<meta name="claude:search" content="An interactive year-in-review of Karada Store's 2026 paid media on Meta. It opens on a big Hit Return poster, then a spinning ring of the twelve months and a month-by-month timeline of what the ads did, ending with the year's totals and a monthly chart. Similar to a Spotify Wrapped style recap for an ad account.">
+<meta name="claude:search" content="An interactive year-in-review of Karada Store's 2026 paid media on Meta. It opens on a big Hit Return poster, then a spinning ring of the months and a month-by-month timeline of what the ads did, ending with the year's totals and a monthly chart. Similar to a Spotify Wrapped style recap for an ad account.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +34,21 @@ h1,h2,h3,p{margin:0}
 .key svg{width:62%;height:62%}
 .press{margin:clamp(28px,5vw,56px) auto 0;display:inline-flex;gap:14px;align-items:center;font:600 14px/1 Inter,sans-serif;letter-spacing:.08em;background:linear-gradient(#fff,#e7e7e7);color:var(--ink);border:1px solid #888;border-radius:8px;padding:14px 22px;box-shadow:0 4px 0 #555;cursor:pointer;min-height:44px}
 .press:focus-visible,.key:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+@media(max-width:640px){
+#intro{padding-top:84px}
+.mark{top:28px;font-size:13px}.mark b{font-size:16px}
+.big{font-size:19.5vw;line-height:.9}
+.row1{flex-wrap:wrap;gap:8px}
+.row1>span{flex:1 1 auto}
+.tile{flex:1 1 40%;max-width:none;height:118px;order:3;padding:12px}
+.tile strong{font-size:28px}.tile span{font-size:12px}
+.key{width:17vw;height:17vw;order:2}
+.press{margin-top:32px}
+
+.wheel{width:112px;height:128px}
+.card{padding:10px}.card strong{font-size:19px}.card b,.card small{font-size:10px}
+.ringtxt h2{font-size:58px}
+}
 .sub{margin-top:18px;text-align:center;font-size:14px;color:#3c4044}
 </style>
 <section id="intro">
@@ -63,6 +78,7 @@ h1,h2,h3,p{margin:0}
 .ringtxt{position:relative;text-align:center;z-index:2;padding:0 16px;text-shadow:0 2px 24px #111516}
 .ringtxt h2{font-size:clamp(52px,9vw,110px)}
 .ringtxt p{margin-top:16px;color:var(--lime);font-weight:600}
+@media(max-width:640px){#ring{min-height:100svh;align-content:start;padding-top:12vh}.stage{inset:auto 0 0 0;height:66%}}
 </style>
 <section id="ring">
   <div class="stage" aria-hidden="true"><div class="wheel" id="wheel"></div></div>
@@ -151,29 +167,30 @@ const M=[
  {m:'November',s:1456.69,p:42,c:2779,r:516419,i:1569199,l:35719,h:'Black Friday, fewer campaigns.',b:'The account ran 7 campaigns, the fewest of the year. The Black Friday website traffic push brought 13 purchases.',hero:'7',hl:'campaigns, down from 29 in May',top:'Top campaign: Laptops · WhatsApp · $370.83'},
  {m:'December',s:2067.04,p:133,c:3123,r:500494,i:2035927,l:32005,h:'One campaign, one goal.',b:'All website ads moved into one sales campaign, one ad set per product. It brought 72 purchases on $818.22, and the month ended one purchase short of April’s record.',hero:'133',hl:'website purchases',top:'Top campaign: Website products · 72 purchases'},
 ];
+const CFG={k1:'p',k2:'p',l2:'purchases',ring:x=>x.p?f(x.p)+' purchases':f(x.c)+' chats',T:[['$22,344.96','spent on Meta ads'],['844','website purchases (Feb–Dec)'],['47,423','conversations started'],['10.7M','people reached'],['45.3M','impressions'],['$0.49','average CPM']]};
 const f=n=>n.toLocaleString('en-US'),$=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const short=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':String(n);
+const short=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(n);
 const maxS=Math.max(...M.map(x=>x.s));
 
 // ring
-const W=document.getElementById('wheel'),R=Math.max(330,Math.min(520,innerWidth*.42));
-W.innerHTML=M.map((x,j)=>`<div class="card" style="transform:rotateY(${j*30}deg) translateZ(${R}px)"><b>${x.m}</b><div><strong>${'$'+short(Math.round(x.s))}</strong><br><small>${x.p?f(x.p)+' purchases':f(x.c)+' chats'}</small></div></div>`).join('');
+const W=document.getElementById('wheel'),R=(innerWidth<640?Math.max(150,innerWidth*.44):Math.max(330,Math.min(520,innerWidth*.42)))*Math.sqrt(M.length/12);
+W.innerHTML=M.map((x,j)=>`<div class="card" style="transform:rotateY(${j*360/M.length}deg) translateZ(${R}px)"><b>${x.m}</b><div><strong>${'$'+short(Math.round(x.s))}</strong><br><small>${CFG.ring(x)}</small></div></div>`).join('');
 
 // months
 document.getElementById('months').innerHTML=M.map((x,j)=>`<article class="m fade">
  <div><p class="when">${x.m} 2026</p><h3 class="serif">${x.h}</h3><p class="body">${x.b}</p></div>
  <div class="viz"><div class="hero">${x.hero}</div><div class="herol">${x.hl}</div>
-  <div class="stats"><div><b>${$(x.s)}</b>spend</div><div><b>${f(x.p)}</b>purchases</div><div><b>${f(x.c)}</b>chats</div></div>
+  <div class="stats"><div><b>${$(x.s)}</b>spend</div><div><b>${f(x[CFG.k2])}</b>${CFG.l2}</div><div><b>${f(x.c)}</b>chats</div></div>
   <div class="spark" aria-label="Monthly spend, this month highlighted">${M.map((y,k)=>`<i class="${k===j?'on':''}" style="height:${Math.max(6,y.s/maxS*100)}%"></i>`).join('')}</div>
   <p class="top">${x.top}</p></div></article>`).join('');
 
 // totals
-const T=[['$22,344.96','spent on Meta ads'],['844','website purchases (Feb–Dec)'],['47,423','conversations started'],['10.7M','people reached'],['45.3M','impressions'],['$0.49','average CPM']];
+const T=CFG.T;
 document.getElementById('totals').innerHTML=T.map(t=>`<div><strong>${t[0]}</strong><span>${t[1]}</span></div>`).join('');
 const bars=(id,lid,key,fmt)=>{const mx=Math.max(...M.map(x=>x[key]));
  document.getElementById(id).innerHTML=M.map(x=>`<div class="col ${x[key]===mx?'max':''}"><i style="height:${x[key]/mx*88}%"></i><em style="bottom:${x[key]/mx*88}%">${fmt(x[key])}</em></div>`).join('');
  document.getElementById(lid).innerHTML=M.map(x=>`<span>${x.m.slice(0,3)}</span>`).join('');};
-bars('bars','labels','p',f);bars('bars2','labels2','s',v=>'$'+short(Math.round(v)));
+bars('bars','labels',CFG.k1,f);bars('bars2','labels2','s',v=>'$'+short(Math.round(v)));
 
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});
