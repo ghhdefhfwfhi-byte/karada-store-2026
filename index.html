@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karada Store · 2026 in ads</title>
+<meta name="claude:search" content="An interactive year-in-review of Karada Store's 2026 paid media on Meta. It opens on a big Hit Return poster, then a spinning ring of the twelve months and a month-by-month timeline of what the ads did, ending with the year's totals and a monthly chart. Similar to a Spotify Wrapped style recap for an ad account.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--grey:#c9cbd0;--ink:#121212;--night:#111516;--paper:#f4efe6;--orange:#ff6a2b;--lime:#d9f36b;--mute:#8b9396}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--paper);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+.serif{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.02}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{background:var(--grey);color:var(--ink);min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:28px clamp(16px,6vw,96px) 40px;position:relative}
+.mark{position:absolute;top:24px;left:clamp(16px,6vw,96px);font:700 15px/1 Inter,sans-serif;letter-spacing:-.01em}
+.mark b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:19px}
+.big{font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(64px,15vw,230px);line-height:.86;letter-spacing:-.02em;text-transform:uppercase}
+.row1{display:flex;align-items:stretch;gap:clamp(6px,1vw,14px)}
+.tile{flex:1;max-width:220px;border-radius:4px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(8px,1.2vw,16px);aspect-ratio:.86;align-self:center;height:min(15vw,230px);aspect-ratio:auto}
+.tile:nth-of-type(2){background:#e8e2d6;color:var(--ink)}
+.tile strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(18px,3vw,44px);line-height:1;color:var(--orange)}
+.tile span{font-size:clamp(9px,1vw,13px);line-height:1.25;margin-top:6px}
+.key{flex:none;width:min(15vw,230px);height:min(15vw,230px);border-radius:clamp(10px,1.6vw,22px);background:linear-gradient(160deg,#2a2a2a,#050505);box-shadow:0 6px 0 #000,0 10px 24px rgba(0,0,0,.35);display:grid;place-items:center;align-self:center;cursor:pointer;border:0;transition:transform .15s}
+.key:active,.key.hit{transform:translateY(5px);box-shadow:0 1px 0 #000}
+.key svg{width:62%;height:62%}
+.press{margin:clamp(28px,5vw,56px) auto 0;display:inline-flex;gap:14px;align-items:center;font:600 14px/1 Inter,sans-serif;letter-spacing:.08em;background:linear-gradient(#fff,#e7e7e7);color:var(--ink);border:1px solid #888;border-radius:8px;padding:14px 22px;box-shadow:0 4px 0 #555;cursor:pointer;min-height:44px}
+.press:focus-visible,.key:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.sub{margin-top:18px;text-align:center;font-size:14px;color:#3c4044}
+</style>
+<section id="intro">
+  <div class="mark"><b>KARADA STORE</b> · paid media 2026</div>
+  <div class="big">
+    <div class="row1"><span>HIT</span>
+      <div class="tile"><strong>$22.3K</strong><span>spent on Meta ads in 2026</span></div>
+      <div class="tile"><strong>844</strong><span>website purchases tracked</span></div>
+      <button class="key" id="key" aria-label="Start the recap"><svg viewBox="0 0 100 100" fill="none" stroke="#ff6a2b" stroke-width="11" stroke-linecap="square"><path d="M78 18v40H26"/><path d="M44 38 24 58l20 20"/></svg></button>
+    </div>
+    <div>RETURN</div>
+  </div>
+  <div style="text-align:center"><button class="press" id="press">PRESS ENTER <span aria-hidden="true">↵</span></button></div>
+  <p class="sub">A year of Karada Store ads, month by month.</p>
+</section>
+
+<style>
+#ring{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:60px 0}
+.stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1300px}
+.wheel{position:relative;width:180px;height:200px;transform-style:preserve-3d;transform:rotateX(-14deg);animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotateX(-14deg) rotateY(-360deg)}}
+.card{position:absolute;inset:0;border-radius:6px;background:#1c2224;border:1px solid #2c3437;padding:16px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden}
+.card:nth-child(odd){background:#f4efe6;color:var(--ink)}
+.card b{font:600 13px/1 Inter,sans-serif;letter-spacing:.02em}
+.card strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:30px;line-height:1;color:var(--orange)}
+.card small{font-size:12px;opacity:.75}
+.ringtxt{position:relative;text-align:center;z-index:2;padding:0 16px;text-shadow:0 2px 24px #111516}
+.ringtxt h2{font-size:clamp(52px,9vw,110px)}
+.ringtxt p{margin-top:16px;color:var(--lime);font-weight:600}
+</style>
+<section id="ring">
+  <div class="stage" aria-hidden="true"><div class="wheel" id="wheel"></div></div>
+  <div class="ringtxt"><h2 class="serif">Between<br>Clicks</h2><p>Scroll through 2026 ↓</p></div>
+</section>
+
+<style>
+#months{max-width:1240px;margin:0 auto;padding:40px clamp(16px,5vw,64px) 40px}
+.m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:center;padding:clamp(48px,8vw,110px) 0}
+.m:nth-child(even) .viz{order:-1}
+.when{font-weight:700;font-size:15px;margin-bottom:14px}
+.m h3{font-size:clamp(38px,5.4vw,66px)}
+.m p.body{margin-top:18px;max-width:46ch;color:#d9d4cb;font-size:17px}
+.viz{background:#1a2022;border-radius:4px;padding:clamp(20px,3vw,34px);border:1px solid #273033}
+.m:nth-child(3n+2) .viz{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.hero{font-family:"Archivo Black",sans-serif;font-size:clamp(52px,8vw,96px);line-height:.95;color:var(--orange)}
+.herol{font-size:14px;margin-top:6px;opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35)}
+.stats div{font-size:12px;opacity:.85}.stats b{display:block;font-size:19px;opacity:1}
+.spark{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:22px}
+.spark i{flex:1;background:rgba(127,127,127,.35);border-radius:2px 2px 0 0}
+.spark i.on{background:var(--orange)}
+.top{margin-top:16px;font-size:13px;opacity:.85}
+@media(max-width:760px){.m{grid-template-columns:minmax(0,1fr)}.m:nth-child(even) .viz{order:0}}
+.fade{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.fade.in{opacity:1;transform:none}
+</style>
+<section id="months"></section>
+
+<style>
+#year{background:var(--paper);color:var(--ink);padding:clamp(60px,9vw,120px) clamp(16px,5vw,64px)}
+#year .wrap{max-width:1240px;margin:0 auto}
+#year h2{font-size:clamp(44px,7vw,92px);max-width:14ch}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-top:48px;border-top:2px solid var(--ink)}
+.totals div{padding:20px 18px 20px 0;border-bottom:1px solid #cfc7b8}
+.totals strong{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1}
+.totals div:first-child strong{color:var(--orange)}
+.totals span{font-size:14px;color:#4b4f52}
+.chart{margin-top:60px}
+.chart h3{font:700 18px/1.3 Inter,sans-serif;margin-bottom:6px}
+.chart .note{font-size:14px;color:#4b4f52;margin-bottom:22px}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,1vw,12px);align-items:end;height:260px;border-bottom:2px solid var(--ink)}
+.col{position:relative;height:100%;display:flex;align-items:flex-end}
+.col i{display:block;width:100%;background:var(--ink);border-radius:3px 3px 0 0}
+.col.max i{background:var(--orange)}
+.col em{position:absolute;left:50%;transform:translate(-50%,-6px);font:600 12px/1 Inter,sans-serif;font-style:normal;white-space:nowrap}
+.labels{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,1vw,12px);margin-top:8px;font-size:13px;text-align:center}
+.foot{margin-top:40px;font-size:13px;color:#4b4f52;max-width:80ch}
+@media(max-width:600px){.col em{font-size:10px}}
+</style>
+<section id="year"><div class="wrap">
+  <h2 class="serif">2026, in one scroll.</h2>
+  <div class="totals" id="totals"></div>
+  <div class="chart">
+    <h3>Website purchases by month</h3>
+    <p class="note">April and December were the best months: 134 and 133 purchases.</p>
+    <div class="bars" id="bars"></div><div class="labels" id="labels"></div>
+  </div>
+  <div class="chart">
+    <h3>Ad spend by month</h3>
+    <p class="note">August was the biggest month: $3,982 behind the phones and laptops messaging push.</p>
+    <div class="bars" id="bars2"></div><div class="labels" id="labels2"></div>
+  </div>
+  <p class="foot">Source: Meta Ads Manager, Karada Store ad account, Jan 1 – Dec 31, 2026 (December includes today’s partial data). Purchases are website purchases tracked by the Meta pixel; tracking starts in February. Chats are messaging conversations started. Reach is unique people for the year.</p>
+</div></section>
+
+<style>
+#end{background:var(--grey);color:var(--ink);min-height:80svh;display:grid;place-items:center;text-align:center;padding:60px 16px}
+#end .big{font-size:clamp(54px,12vw,180px)}
+#end p{margin-top:24px;font-size:18px}
+</style>
+<section id="end"><div><div class="big">SEE YOU<br>IN 2027</div><p>Karada Store · Meta ads · 2026</p></div></section>
+
+<script>
+{
+const M=[
+ {m:'January',s:1220.09,p:0,c:2450,r:2108617,i:3808003,l:0,h:'The year started in the DMs.',b:'No website purchases were tracked yet, so every ad asked one thing: send us a message. PC and GameSir ads led the month, and "pc m11" alone started 699 chats.',hero:'2,450',hl:'conversations started',top:'Top campaign: pc m11 · $248.24'},
+ {m:'February',s:1027.37,p:126,c:2674,r:1650393,i:2842583,l:12175,h:'The pixel woke up.',b:'The first tracked website purchases arrived: 126 in the month. One campaign brought 39 of them for $49.20, about $1.26 each.',hero:'126',hl:'website purchases, the first of the year',top:'Best campaign · 39 purchases at $1.26'},
+ {m:'March',s:2118.38,p:74,c:2943,r:2601393,i:6374070,l:68867,h:'Everybody, download the app.',b:'Spend doubled and the app took the lead: the console app campaign spent $559.83, the largest of the month. 6.37 million impressions in 31 days.',hero:'6.37M',hl:'impressions',top:'Top campaign: console app push · $559.83'},
+ {m:'April',s:2007.50,p:134,c:3031,r:2000548,i:5389544,l:56176,h:'A collection that sold itself.',b:'The best month of the year for purchases. The medals collection brought 54 purchases on $140.38, about $2.60 each.',hero:'134',hl:'website purchases, the year’s best month',top:'Best seller: medals collection · 54 purchases'},
+ {m:'May',s:1406.93,p:111,c:3073,r:1448759,i:3017437,l:36990,h:'Keyboards did the talking.',b:'One keyboard campaign carried the month: 47 purchases and 705 chats on $220.38.',hero:'111',hl:'website purchases',top:'Top campaign: keyboards · 47 purchases, 705 chats'},
+ {m:'June',s:1299.02,p:25,c:2704,r:1508034,i:3336900,l:42402,h:'Switch 2 month.',b:'The Switch 2 bundle was the biggest campaign, with 428 chats on $236.46. People asked more than they checked out.',hero:'428',hl:'chats from the Switch 2 bundle',top:'Top campaign: SW2 bundle · $236.46'},
+ {m:'July',s:1893.35,p:1,c:2577,r:2875863,i:6986159,l:89078,h:'The biggest crowd of the year.',b:'Reach peaked at 2.88 million people and the website got 89,078 landing page views, the most of any month. Laptops and games department campaigns led spend.',hero:'2.88M',hl:'people reached, the year’s high',top:'Top campaign: Laptop department · $263.71'},
+ {m:'August',s:3982.08,p:85,c:11763,r:1907147,i:5746745,l:74972,h:'11,763 conversations.',b:'The biggest month for spend and for chats. The phones messaging campaign started 7,241 conversations on $1,369, about $0.19 each.',hero:'$3,982',hl:'spent, the year’s biggest month',top:'Top campaign: Phones · messages · 7,241 chats'},
+ {m:'September',s:1454.80,p:54,c:4505,r:529102,i:1361831,l:17539,h:'Games found their store.',b:'The games department online-store campaign brought 47 purchases on $277.38, about $5.90 each, while the phones campaign kept chats coming.',hero:'$5.90',hl:'per purchase, games online store',top:'Top campaign: Phones · messages · $454.70'},
+ {m:'October',s:2411.71,p:59,c:5801,r:1340067,i:2867437,l:11516,h:'Laptops on WhatsApp.',b:'Laptop messaging ads started 1,534 chats, and the games store campaign hit its best month: 56 purchases on $344.78.',hero:'5,801',hl:'conversations started',top:'Top campaign: Laptop department · messages · $578.90'},
+ {m:'November',s:1456.69,p:42,c:2779,r:516419,i:1569199,l:35719,h:'Black Friday, fewer campaigns.',b:'The account ran 7 campaigns, the fewest of the year. The Black Friday website traffic push brought 13 purchases.',hero:'7',hl:'campaigns, down from 29 in May',top:'Top campaign: Laptops · WhatsApp · $370.83'},
+ {m:'December',s:2067.04,p:133,c:3123,r:500494,i:2035927,l:32005,h:'One campaign, one goal.',b:'All website ads moved into one sales campaign, one ad set per product. It brought 72 purchases on $818.22, and the month ended one purchase short of April’s record.',hero:'133',hl:'website purchases',top:'Top campaign: Website products · 72 purchases'},
+];
+const f=n=>n.toLocaleString('en-US'),$=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const short=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':String(n);
+const maxS=Math.max(...M.map(x=>x.s));
+
+// ring
+const W=document.getElementById('wheel'),R=Math.max(330,Math.min(520,innerWidth*.42));
+W.innerHTML=M.map((x,j)=>`<div class="card" style="transform:rotateY(${j*30}deg) translateZ(${R}px)"><b>${x.m}</b><div><strong>${'$'+short(Math.round(x.s))}</strong><br><small>${x.p?f(x.p)+' purchases':f(x.c)+' chats'}</small></div></div>`).join('');
+
+// months
+document.getElementById('months').innerHTML=M.map((x,j)=>`<article class="m fade">
+ <div><p class="when">${x.m} 2026</p><h3 class="serif">${x.h}</h3><p class="body">${x.b}</p></div>
+ <div class="viz"><div class="hero">${x.hero}</div><div class="herol">${x.hl}</div>
+  <div class="stats"><div><b>${$(x.s)}</b>spend</div><div><b>${f(x.p)}</b>purchases</div><div><b>${f(x.c)}</b>chats</div></div>
+  <div class="spark" aria-label="Monthly spend, this month highlighted">${M.map((y,k)=>`<i class="${k===j?'on':''}" style="height:${Math.max(6,y.s/maxS*100)}%"></i>`).join('')}</div>
+  <p class="top">${x.top}</p></div></article>`).join('');
+
+// totals
+const T=[['$22,344.96','spent on Meta ads'],['844','website purchases (Feb–Dec)'],['47,423','conversations started'],['10.7M','people reached'],['45.3M','impressions'],['$0.49','average CPM']];
+document.getElementById('totals').innerHTML=T.map(t=>`<div><strong>${t[0]}</strong><span>${t[1]}</span></div>`).join('');
+const bars=(id,lid,key,fmt)=>{const mx=Math.max(...M.map(x=>x[key]));
+ document.getElementById(id).innerHTML=M.map(x=>`<div class="col ${x[key]===mx?'max':''}"><i style="height:${x[key]/mx*88}%"></i><em style="bottom:${x[key]/mx*88}%">${fmt(x[key])}</em></div>`).join('');
+ document.getElementById(lid).innerHTML=M.map(x=>`<span>${x.m.slice(0,3)}</span>`).join('');};
+bars('bars','labels','p',f);bars('bars2','labels2','s',v=>'$'+short(Math.round(v)));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+// hit return
+const go=()=>{const k=document.getElementById('key');k.classList.add('hit');setTimeout(()=>k.classList.remove('hit'),180);document.getElementById('ring').scrollIntoView({behavior:'smooth'})};
+document.getElementById('key').addEventListener('click',go);document.getElementById('press').addEventListener('click',go);
+addEventListener('keydown',e=>{if(e.key==='Enter'&&scrollY<innerHeight*.5&&!/BUTTON|INPUT|TEXTAREA/.test(document.activeElement.tagName))go()});
+}
+</script>
+</body>
+</html>
