@@ -78,7 +78,10 @@ h1,h2,h3,p{margin:0}
 .ringtxt{position:relative;text-align:center;z-index:2;padding:0 16px;text-shadow:0 2px 24px #111516}
 .ringtxt h2{font-size:clamp(52px,9vw,110px)}
 .ringtxt p{margin-top:16px;color:var(--lime);font-weight:600}
-@media(max-width:640px){#ring{min-height:100svh;align-content:start;padding-top:12vh}.stage{inset:auto 0 0 0;height:66%}}
+.wheel.strip{display:flex;gap:12px;width:max-content;height:auto;transform:none;animation:slide 34s linear infinite}
+.strip .card{position:relative;inset:auto;width:132px;height:156px;flex:none;transform:none!important}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:640px){#ring{min-height:88svh;align-content:start;padding-top:12vh}.stage{inset:auto 0 0 0;height:60%;perspective:none;overflow:hidden;place-items:center start}}
 </style>
 <section id="ring">
   <div class="stage" aria-hidden="true"><div class="wheel" id="wheel"></div></div>
@@ -174,7 +177,8 @@ const maxS=Math.max(...M.map(x=>x.s));
 
 // ring
 const W=document.getElementById('wheel'),R=(innerWidth<640?Math.max(150,innerWidth*.44):Math.max(330,Math.min(520,innerWidth*.42)))*Math.sqrt(M.length/12);
-W.innerHTML=M.map((x,j)=>`<div class="card" style="transform:rotateY(${j*360/M.length}deg) translateZ(${R}px)"><b>${x.m}</b><div><strong>${'$'+short(Math.round(x.s))}</strong><br><small>${CFG.ring(x)}</small></div></div>`).join('');
+const card=(x,j)=>`<div class="card" style="transform:rotateY(${j*360/M.length}deg) translateZ(${R}px)"><b>${x.m}</b><div><strong>${'$'+short(Math.round(x.s))}</strong><br><small>${CFG.ring(x)}</small></div></div>`;
+if(innerWidth<640){W.classList.add('strip');W.innerHTML=[...M,...M].map(card).join('')}else W.innerHTML=M.map(card).join('');
 
 // months
 document.getElementById('months').innerHTML=M.map((x,j)=>`<article class="m fade">
